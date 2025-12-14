@@ -2,6 +2,8 @@
 
 A **front-end web app** that converts your live camera feed into ASCII art in real-time. Customize resolution, brightness, contrast, character sets, or apply filters like Matrix, Retro, Invert, and Color mode.
 
+**Deployed Link:** [https://tyrones-ascii-webcam.vercel.app](https://tyrones-ascii-webcam.vercel.app)
+
 ---
 
 ## Features
@@ -17,9 +19,17 @@ A **front-end web app** that converts your live camera feed into ASCII art in re
 
 ---
 
+## Mobile Users Tips
+
+- For the **best experience on mobile**, it is recommended to:
+  1. **Hide the camera preview** using the eye icon.
+  2. **Zoom out at least 50%** to see more of the ASCII feed.
+
+---
+
 ## Demo
 
-> Open this project in a browser with camera access: [Vercel Demo Link]  
+> Open this project in a browser with camera access: [https://tyrones-ascii-webcam.vercel.app](https://tyrones-ascii-webcam.vercel.app)  
 
 **Note:** Camera access must be allowed for the app to work.
 
