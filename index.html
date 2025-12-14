@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyrone's ASCII Webcam</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Favicon with brighter "T" logo -->
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23222'/><text x='50' y='70' font-family='Courier New' font-size='70' font-weight='bold' text-anchor='middle' fill='%2300ccff'>T</text></svg>">
+
+  <!-- Apple Touch Icon with brighter "T" -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23222'/><text x='50' y='70' font-family='Courier New' font-size='70' font-weight='bold' text-anchor='middle' fill='%2300ccff'>T</text></svg>">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1><i class="fas fa-camera"></i> Tyrone's ASCII Webcam</h1>
+      <p class="subtitle">Live camera to ASCII art converter</p>
+    </header>
+
+    <!-- Main content -->
+    <main>
+      <!-- Webcam preview (with toggle button) -->
+      <div class="webcam-preview" id="webcam-preview">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="preview-label">
+          Live Camera
+        </div>
+      </div>
+      
+      <!-- Canvas (hidden, used for pixel reading) -->
+      <canvas id="canvas"></canvas>
+
+      <!-- ASCII Output -->
+      <div class="ascii-container" id="ascii-container">
+        <pre id="ascii"></pre>
+        <div class="resolution-info">
+          <span id="resolution">160×90</span>
+          <span id="fps">0 FPS</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls -->
+    <div class="controls-container">
+      <div class="controls-section">
+        <h3><i class="fas fa-palette"></i> Filters</h3>
+        <div class="button-group">
+          <button data-filter="normal" class="active">
+            <i class="fas fa-circle"></i> Normal
+          </button>
+          <button data-filter="matrix">
+            <i class="fas fa-terminal"></i> Matrix
+          </button>
+          <button data-filter="retro">
+            <i class="fas fa-gamepad"></i> Retro
+          </button>
+          <button data-filter="invert">
+            <i class="fas fa-adjust"></i> Invert
+          </button>
+          <!-- Add Color filter button -->
+          <button data-filter="color">
+            <i class="fas fa-palette"></i> Color
+          </button>
+        </div>
+      </div>
+
+      <div class="controls-section">
+        <h3><i class="fas fa-sliders-h"></i> Settings</h3>
+        <div class="slider-group">
+          <div class="slider-container">
+            <label for="resolution-slider">
+              <i class="fas fa-columns"></i> Resolution
+            </label>
+            <input type="range" id="resolution-slider" min="1" max="3" value="2" step="1">
+            <span id="resolution-value">Medium</span>
+          </div>
+          
+          <div class="slider-container">
+            <label for="contrast-slider">
+              <i class="fas fa-sun"></i> Contrast
+            </label>
+            <input type="range" id="contrast-slider" min="0.5" max="2" value="1" step="0.1">
+            <span id="contrast-value">1.0</span>
+          </div>
+
+          <div class="slider-container">
+            <label for="brightness-slider">
+              <i class="fas fa-lightbulb"></i> Brightness
+            </label>
+            <input type="range" id="brightness-slider" min="0.5" max="1.5" value="1" step="0.1">
+            <span id="brightness-value">1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-section">
+        <h3><i class="fas fa-font"></i> Character Set</h3>
+        <div class="button-group">
+          <button data-charset="default" class="active">
+            Standard
+          </button>
+          <button data-charset="detailed">
+            Detailed
+          </button>
+          <button data-charset="blocks">
+            Blocks
+          </button>
+          <button data-charset="simple">
+            Simple
+          </button>
+          <button id="toggle-camera" class="toggle-btn" title="Toggle camera visibility">
+            <i class="fas fa-eye-slash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-info">
+        <span id="status"><i class="fas fa-circle text-success"></i> Camera Active</span>
+        <span class="hint">Press Space to pause/resume • C to toggle camera • F for fullscreen</span>
+      </div>
+      <button id="fullscreen-btn" class="icon-btn">
+        <i class="fas fa-expand"></i>
+      </button>
+      <button id="pause-btn" class="icon-btn">
+        <i class="fas fa-pause"></i>
+      </button>
+      <button id="screenshot-btn" class="icon-btn">
+        <i class="fas fa-camera"></i>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Screenshot Modal -->
+  <div id="screenshot-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-image"></i> Screenshot</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre id="screenshot-ascii"></pre>
+      </div>
+      <div class="modal-footer">
+        <button id="copy-btn" class="btn-primary">
+          <i class="fas fa-copy"></i> Copy to Clipboard
+        </button>
+        <button id="download-btn" class="btn-secondary">
+          <i class="fas fa-download"></i> Download as .txt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
